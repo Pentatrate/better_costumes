@@ -186,7 +186,7 @@ st:setInit(function(self)
 
 	self.initing = true
 
-	self.p = em.init("Player", { x = project.res.cx, y = project.res.cy })
+	self.p = em.init('FishingPlayer',{ x = project.res.cx, y = project.res.cy, parent = PlayerData.players[1]})
 	self.p.drawScale = 2
 	self.p.lineWidth = 3
 
