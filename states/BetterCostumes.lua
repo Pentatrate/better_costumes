@@ -441,7 +441,7 @@ st:setFgDraw(function(self)
 				imgui.PushStyleColor_U32(imgui.ImGuiCol_ChildBg, appliedBBPTheme and 0xFFF0F0F0 or imgui.GetColorU32_Col(imgui.ImGuiCol_Header))
 			end
 
-			imgui.BeginChild_Str(costumeName .. "##" .. id, childSize, imgui.ImGuiChildFlags_Border + imgui.ImGuiChildFlags_AutoResizeY + imgui.ImGuiChildFlags_AlwaysAutoResize, imgui.ImGuiWindowFlags_NoInputs + imgui.ImGuiWindowFlags_NoScrollbar)
+			imgui.BeginChild_Str(costumeName .. "##" .. id, childSize, imgui.ImGuiChildFlags_Borders + imgui.ImGuiChildFlags_AutoResizeY + imgui.ImGuiChildFlags_AlwaysAutoResize, imgui.ImGuiWindowFlags_NoInputs + imgui.ImGuiWindowFlags_NoScrollbar)
 
 			local pos1 = imgui.GetCursorPos()
 			imgui.NewLine()
@@ -492,21 +492,21 @@ st:setFgDraw(function(self)
 				end
 				if canv then
 					local tint = not self:isUnlocked(id) and imgui.ImVec4_Float(0.5, 0.5, 0.5, 1) or nil
-					imgui.Image(canv, imgui.ImVec2_Float(canv:getWidth() * mod.config.zoom, canv:getHeight() * mod.config.zoom), nil, nil, tint)
+					imgui.Image(imgui.love.TextureRef(canv), imgui.ImVec2_Float(canv:getWidth() * mod.config.zoom, canv:getHeight() * mod.config.zoom), nil, nil, tint)
 				end
 				if not self:isUnlocked(id) then
 					imgui.SetCursorPosX(pos2.x + (self.previewSize - self.lockSize) / 2 * mod.config.zoom)
 					imgui.SetCursorPosY(pos2.y + (self.previewSize - self.lockSize) / 2 * mod.config.zoom)
-					imgui.Image(sprites.lock, imgui.ImVec2_Float(self.lockSize * mod.config.zoom, self.lockSize * mod.config.zoom))
+					imgui.Image(imgui.love.TextureRef(sprites.lock), imgui.ImVec2_Float(self.lockSize * mod.config.zoom, self.lockSize * mod.config.zoom))
 				end
 				if self:isActive(id) then
 					imgui.SetCursorPosX(pos2.x + (self.previewSize - self.checkSize) / 2 * mod.config.zoom)
 					imgui.SetCursorPosY(pos2.y + (self.previewSize - self.checkSize) / 2 * mod.config.zoom)
-					imgui.Image(sprites.checkmark, imgui.ImVec2_Float(self.checkSize * mod.config.zoom, self.checkSize * mod.config.zoom))
+					imgui.Image(imgui.love.TextureRef(sprites.checkmark), imgui.ImVec2_Float(self.checkSize * mod.config.zoom, self.checkSize * mod.config.zoom))
 				end
 				if self:isFavorite(id) then
 					imgui.SetCursorPos(pos2)
-					imgui.Image(sprites.menu.atomMapSRank, imgui.ImVec2_Float(self.starSizeX * mod.config.zoom, self.starSizeY * mod.config.zoom))
+					imgui.Image(imgui.love.TextureRef(sprites.menu.atomMapSRank), imgui.ImVec2_Float(self.starSizeX * mod.config.zoom, self.starSizeY * mod.config.zoom))
 				end
 			end
 
