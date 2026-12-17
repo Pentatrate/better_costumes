@@ -1,8 +1,12 @@
 {
 	"id": "better_costumes",
 	"name": "Better Costumes",
-	"version": "1.3.4",
+	"version": "1.3.5",
 	"author": "Pentatrate",
 	"description": "Reworks the costumes menu and adds selective randomness",
-	"config": {}
+	"config": {},
+	"depends": {
+		"utilitools": ">=1.3.28"
+	},
+	"conflicts": {}
 }
