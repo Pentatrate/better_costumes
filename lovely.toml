@@ -3,28 +3,6 @@ dump_lua = true
 priority = 0
 version = "1.0.0"
 
-# Utilitools requirement ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
-[[patches]]
-[patches.pattern]
-match_indent = true
-pattern = '''cs = bs.load(project.initState)'''
-payload = '''
-if not mods.utilitools then
-	local mod = mods.better_costumes
-	utilitools.window.message(
-		mod, mod.name .. " requires Utilitools. Please install that mod.",
-		{ "Ok", "No" },
-		{
-			function() love.quit() error(mod.name .. ": Failed to quit game.") end,
-			function() error(mod.name .. ": This is what you get for not installing Utilitools even though " .. mod.name .. " needs it") end
-		}
-	)
-end
-utilitools.files.better_costumes.startup()'''
-position = "after"
-target = "main.lua"
-times = 1
-
 # Better costumes state ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
 [[patches]]
 [patches.pattern]
